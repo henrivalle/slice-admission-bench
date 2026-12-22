@@ -32,6 +32,17 @@ class PolicyTests(unittest.TestCase):
         self.assertEqual(select_density(batch, Budget(4, 10)), (compute_heavy,))
         self.assertEqual(select_density(batch, Budget(10, 4)), (radio_heavy,))
 
+    def test_density_preserves_input_order_when_densities_tie(self):
+        budget = Budget(3, 3)
+        radio_heavy = Request(3, 1, 4)
+        compute_heavy = Request(1, 3, 4)
+        for first, second in (
+            (radio_heavy, compute_heavy),
+            (compute_heavy, radio_heavy),
+        ):
+            with self.subTest(first=first):
+                self.assertEqual(select_density([first, second], budget), (first,))
+
     def test_every_policy_obeys_both_limits(self):
         budget = Budget(5, 5)
         batch = (Request(6, 1, 80), Request(1, 6, 90), Request(1, 1, 2))

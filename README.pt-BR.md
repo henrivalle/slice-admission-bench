@@ -17,7 +17,7 @@ O CSV tem uma linha por rodada e política, com o número de ofertas, admissões
 | Política | Entrada e comportamento |
 | --- | --- |
 | `fifo` | Considera as ofertas na ordem de chegada e admite as que cabem nos dois orçamentos restantes. A decisão não depende de ofertas futuras. |
-| `density` | Ordena um lote conhecido por recompensa por custo normalizado de recursos e admite as ofertas que cabem. |
+| `density` | Ordena um lote conhecido por recompensa por custo normalizado de recursos e admite as ofertas que cabem. Em caso de empate na densidade, mantém a ordem de entrada. |
 | `optimal` | Usa o lote completo e orçamentos inteiros para calcular a recompensa viável máxima por programação dinâmica. Serve como limite superior offline. |
 
 O modelo usa lotes independentes com demandas inteiras e orçamentos fixos. Use orçamentos pequenos com o otimizador exato. O número de estados alcançáveis pode crescer com o produto dos dois orçamentos. O CSV registra os resultados sob essas premissas.
