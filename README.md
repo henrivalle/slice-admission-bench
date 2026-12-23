@@ -17,7 +17,7 @@ The CSV has one row per round and policy, with the number of offers, admissions,
 | Policy | Inputs and behavior |
 | --- | --- |
 | `fifo` | Considers offers in arrival order and admits any offer that fits both remaining budgets. Decisions require no future offers. |
-| `density` | Sorts a known batch by reward per normalized resource cost, then admits offers that fit. |
+| `density` | Sorts a known batch by reward per normalized resource cost, then admits offers that fit. Offers with equal density retain their input order. |
 | `optimal` | Uses the complete batch and integer budgets to compute the maximum feasible reward with dynamic programming. It serves as an offline upper bound. |
 
 The model uses independent batches with integer demand and fixed budgets. Keep budgets small when running the exact optimizer. The number of reachable states can grow with the product of the two budgets. The generated CSV reports trade-offs under these assumptions.
